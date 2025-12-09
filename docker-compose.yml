@@ -1,0 +1,25 @@
+version: '3.8'
+services:
+  manager:
+    build: ./manager
+    ports:
+      - '8000:8000'
+    environment:
+      - FORECAST_URL=http://forecast:8001/forecast
+      - INSIGHT_URL=http://insight:8002/insight
+      - STRATEGY_URL=http://strategy:8003/simulate
+
+  forecast:
+    build: ./forecast
+    ports:
+      - '8001:8001'
+
+  insight:
+    build: ./insight
+    ports:
+      - '8002:8002'
+
+  strategy:
+    build: ./strategy
+    ports:
+      - '8003:8003'
